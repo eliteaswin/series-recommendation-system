@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Find your next binge with TF-IDF and cosine similarity.">
+  <title>SeriesFlix — Find your next binge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e50914'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="SeriesFlix home">SERIES<span>FLIX</span></a>
+      <p class="header-tag">Smart recommendations</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="eyebrow">TF-IDF · Cosine Similarity</p>
+      <h1>Find your next <em>binge.</em></h1>
+      <p class="hero-copy">
+        Search a series you already love, or pick a genre — we'll find five shows that fit.
+      </p>
+
+      <form id="search-form" class="search-form" autocomplete="off">
+        <label class="sr-only" for="search-input">Series name</label>
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          placeholder="Try “Breaking Bad”, “Dark”, or “Fleabag”…"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <form id="genre-form" class="genre-form">
+        <label for="genre-select">Or start with a genre</label>
+        <div class="genre-row">
+          <select id="genre-select" name="genre">
+            {% for genre in genres %}
+              <option value="{{ genre }}">{{ genre }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn btn-secondary">Recommend</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+    <section id="featured-section" class="results">
+      <div class="section-head">
+        <div>
+          <h2>Popular picks</h2>
+          <p class="section-sub">Top-rated series from the dataset</p>
+        </div>
+      </div>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+
+    <section id="search-section" class="results" hidden>
+      <article id="match-card" class="match-card"></article>
+
+      <div class="section-head spaced">
+        <div>
+          <h2>More like this</h2>
+          <p class="section-sub">Five series chosen with TF-IDF and cosine similarity</p>
+        </div>
+      </div>
+      <div id="recommendation-grid" class="grid"></div>
+    </section>
+
+    <section id="genre-section" class="results" hidden>
+      <div class="section-head">
+        <div>
+          <h2 id="genre-heading">Genre picks</h2>
+          <p class="section-sub">Highest-rated series in this genre</p>
+        </div>
+      </div>
+      <div id="genre-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Series data and posters from <a href="https://www.tvmaze.com" target="_blank" rel="noreferrer">TVmaze</a>.</p>
+      <p>Built with Flask, pandas and scikit-learn. No API keys, no paid services.</p>
+    </div>
+  </footer>
+
+  <script id="featured-data" type="application/json">{{ featured|tojson }}</script>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
